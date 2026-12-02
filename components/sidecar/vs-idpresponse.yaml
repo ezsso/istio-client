@@ -24,7 +24,8 @@ spec:
           headers:
             request:
               set:
-                X-OIDC-RedirectURI: ${config.REDIRECT_URI}
+                # Fixed URL or Envoy format string, see REDIRECT_URI in config.yaml
+                X-OIDC-RedirectURI: "${config.REDIRECT_URI}"
                 # Host becomes ezsso-auth's on this hop, so vouch for the
                 # browser's host with the authN's relay_secret. %REQ(:authority)%
                 # is read before the authority rewrite; "set" overwrites any

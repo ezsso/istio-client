@@ -47,8 +47,14 @@ Edit `config.yaml`:
 APP_NS: default
 APP_NAME: ezsso
 EXT_AUTH_HOST: api.ezsso.me
+REDIRECT_URI: https://%REQ(:authority)%/oidc/idpresponse
 RELAY_SECRET: <authN relay_secret>
 ```
+
+`REDIRECT_URI` is either a fixed URL (`https://your-app.example.com/oidc/idpresponse`)
+or an Envoy format string. The default `%REQ(:authority)%` is evaluated per request
+(before the authority rewrite), so every ingress host calls back to itself. Each
+such host must be registered as a redirect URI with the IDP.
 
 `RELAY_SECRET` is the authN's `relay_secret`. The IDP callback
 (`vs-idpresponse.yaml`) reaches ezsso-auth with its own `Host`, so the route
